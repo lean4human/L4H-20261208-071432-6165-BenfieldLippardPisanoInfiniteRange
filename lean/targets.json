@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-071432-6165-BenfieldLippardPisanoInfiniteRange",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a pair of integers \\((a,b)\\) satisfying the assumptions below. Define the sequence by\n\\[\nF_0=0,\\qquad F_1=1,\\qquad F_{n+2}=aF_{n+1}+bF_n\\quad(n\\ge 0).\n\\]\n\nFor each integer \\(m>1\\), let \\(p\\) be the smallest positive integer for which there is an index \\(s\\ge 0\\) such that for every \\(n\\ge s\\) we have \\(F_{n+p}\\equiv F_n\\pmod m\\). Write\n\\[\n\\omega_{(a,b)}(m)=\\#\\{n\\in\\mathbb{Z}:s\\le n<s+p,\\ F_n\\equiv 0\\pmod m\\}\n\\]\nfor the number of zero residues in the block starting at such an \\(s\\) and having length \\(p\\). The count is independent of the valid start and equals zero when the block contains no zero residues.\n\nIs the set \\(\\{\\omega_{(a,b)}(m):m\\in\\mathbb{Z},\\ m>1\\}\\) infinite for every such fixed pair? Equivalently, for every nonnegative integer \\(B\\), is there an integer \\(m>1\\) with \\(\\omega_{(a,b)}(m)>B\\)?",
+          "title": "Benfield–Lippard Conjecture 5.3(vi) on the Infinite Range of Pisano Zero Counts",
+          "value": "This conjecture asks when varying the modulus alone yields arbitrarily large Pisano zero counts. It tests whether the printed exceptions account for all recurrences with bounded counts, including when a modulus gives a periodic tail after a transient."
+        },
+        "zh": {
+          "statement": "固定一个满足下列假设的整数对 \\((a,b)\\)，定义数列\n\\[\nF_0=0,\\qquad F_1=1,\\qquad F_{n+2}=aF_{n+1}+bF_n\\quad(n\\ge 0).\n\\]\n\n对每个整数 \\(m>1\\)，令 \\(p\\) 为满足下述条件的最小正整数：存在下标 \\(s\\ge 0\\)，使得对所有 \\(n\\ge s\\) 都有 \\(F_{n+p}\\equiv F_n\\pmod m\\)。记\n\\[\n\\omega_{(a,b)}(m)=\\#\\{n\\in\\mathbb{Z}:s\\le n<s+p,\\ F_n\\equiv 0\\pmod m\\}\n\\]\n为从这样一个 \\(s\\) 开始、长度为 \\(p\\) 的区间内的零余项个数。这个计数与符合条件的起点无关。若区间内没有零余项，计数为零。\n\n对每个这样的固定整数对，集合 \\(\\{\\omega_{(a,b)}(m):m\\in\\mathbb{Z},\\ m>1\\}\\) 是否为无限集？等价地，对每个非负整数 \\(B\\)，是否存在整数 \\(m>1\\) 使得 \\(\\omega_{(a,b)}(m)>B\\)？",
+          "title": "Benfield–Lippard 猜想 5.3(vi)：皮萨诺周期零项计数的无限值域",
+          "value": "这个猜想考察固定递推参数后，仅改变模数能否使皮萨诺周期中的零项数任意增大。它检验原文列出的例外是否已涵盖零项计数有界的全部递推数列，其中也包含经过暂态才进入周期的模数情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Brennan Benfield",
+          "Oliver Lippard"
+        ],
+        "locator": "arXiv:2407.20048v2, §5, p. 15, Conjecture 5.3(vi).",
+        "path": "README.md",
+        "prior_credit": "Brennan Benfield and Oliver Lippard posed the conjecture and reported the (3,4) zero-count observations for m < 20000 in §5. The TrureTuring repository proves the bound of two at (3,4) for all m > 1 in BenfieldLippardPisanoInfiniteRangeRefutation.result at the cited revision.",
+        "revision": "ccccb1f5a0cccde70206cb357abc50dccccee254",
+        "sha256": "4a0e87c00a1a018c83d6ac766f340b0e3c6dc1bfe612e69ed8eb08d89092f557"
+      },
+      "state": "preparing",
+      "target_digest": "58a7140f8850e36b8f5bb62230d03c42d08e351e4aa75ef52bb7218f184485e3"
+    }
+  }
 }

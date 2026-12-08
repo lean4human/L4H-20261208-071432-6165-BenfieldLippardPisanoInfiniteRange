@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero and first indices are explicit and the recursion uses the two preceding values.",
+      "clause": "integer-recurrence",
+      "conclusion": "The frozen sequence generates the same integer terms as the source.",
+      "definitions": "F₀=0, F₁=1 and Fₙ₊₂=aFₙ₊₁+bFₙ.",
+      "dependencies": "Lean uses the ordinary integer operations.",
+      "hypotheses": "The recurrence is defined for signed and zero coefficients.",
+      "nonvacuity": "The recursion yields a sequence for every coefficient pair.",
+      "quantifiers": "Integer coefficients and a natural index are arbitrary.",
+      "scope_and_credit": "Benfield and Lippard, §5, p. 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a transition is noninvertible the start may be positive. Period zero never qualifies.",
+      "clause": "least-eventual-period",
+      "conclusion": "The period is the least positive eventual shift and can be used after a transient.",
+      "definitions": "A shift works when all later terms have equal residues after translation by that shift.",
+      "dependencies": "ZMod m represents residues modulo m. Natural numbers have a least element in each nonempty subset.",
+      "hypotheses": "The final target uses m > 1 and a valid start for the particular least period.",
+      "nonvacuity": "The sequence of consecutive residue pairs in a finite state space repeats and thereafter follows the same updates, yielding a positive shift.",
+      "quantifiers": "For each a, b and m, the minimum is over all positive shifts that work from some natural start.",
+      "scope_and_credit": "Shortest period from §1 and the eventual-tail convention from §5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The start is included and the next block’s start is excluded. A zero-free block gives zero.",
+      "clause": "pisano-zero-count",
+      "conclusion": "Every valid start gives the same count since shifting the start rotates the repeated block.",
+      "definitions": "Count indices in the half-open interval where the reduced sequence value is zero.",
+      "dependencies": "Finset.Ico, filtering by zero in ZMod m, finite-set cardinality.",
+      "hypotheses": "The start must validate the period and the period is positive.",
+      "nonvacuity": "Both a zero-free tail and one with zeros are permitted.",
+      "quantifiers": "The count is taken at the selected valid start for the selected least period.",
+      "scope_and_credit": "The source uses order for the zero count in this passage.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The split handles m=2 and all m>2. The b=-1 exceptional coefficient list includes -2, -1, 0, 1, 2.",
+      "clause": "printed-exclusions",
+      "conclusion": "The complement is the parameter domain for (vi).",
+      "definitions": "Excluded is the disjunction of the two finite pair sets and three coefficient conditions.",
+      "dependencies": "Integer absolute values and subtraction preserve the sign of the printed difference.",
+      "hypotheses": "The printed conditions for the three split pairs cover every modulus m>1.",
+      "nonvacuity": "The pair (3,4) is in the complement because b=4 and |3|-|4|=-1.",
+      "quantifiers": "Test the fixed integer pair before varying any modulus.",
+      "scope_and_credit": "The cases are read as printed in both arXiv versions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B=0 is allowed and each witness uses a positive period. The conjecture asks for arbitrarily large values.",
+      "clause": "unbounded-range",
+      "conclusion": "A set of natural counts is infinite exactly when it exceeds every natural bound.",
+      "definitions": "The range is the set of natural zero counts obtained as m varies.",
+      "dependencies": "The target uses the recurrence, valid start, least period, and zero count. The pinned Lean result gives the complete negation.",
+      "hypotheses": "The pair lies outside the printed cases and the block has least eventual length.",
+      "nonvacuity": "The admissible pair (3,4) supplies a concrete instance of the universal claim.",
+      "quantifiers": "For every admissible fixed pair and every natural bound B there must be a modulus m>1 and a valid block with more than B zeros.",
+      "scope_and_credit": "Benfield and Lippard posed (vi). The cited TrureTuring result is the all-moduli disproof. Conjecture 5.4 separately requires infinite fibers for every count.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "beaa6d2e264b151d331cd47339addab3754495c053f90accb0d461bb97b0e887",
+  "repository": "lean4human/L4H-20261208-071432-6165-BenfieldLippardPisanoInfiniteRange",
+  "reviewer_operation": "site-review-LX6Vy9HhSptclj0EXMKCIWCjmPARlqnlVDKkJkYLY58",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed README and formal Target.lean reproduce the original publication request and its interpretation of arXiv v2. Both arXiv versions give the same (i)–(vi). The recurrence, shortest-period convention, transient-tail treatment and zero-free convention specify the object being counted. The two split cases together exclude their three pairs for every m>1. The signed absolute-value difference in (v) is retained. Unboundedness of a subset of ℕ encodes exactly the claimed infinite range for every admissible fixed pair. A two-residue state determines the next state, so a repeat guarantees an eventual period, and two blocks of that shift at valid starts differ by rotation. The English and Chinese publication texts agree. The authors’ finite observation and the later formal disproof receive separate credit.",
+  "source_digest": "4a0e87c00a1a018c83d6ac766f340b0e3c6dc1bfe612e69ed8eb08d89092f557",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这个猜想考察固定递推参数后，仅改变模数能否使皮萨诺周期中的零项数任意增大。它检验原文列出的例外是否已涵盖零项计数有界的全部递推数列，其中也包含经过暂态才进入周期的模数情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The three split pairs are excluded at every allowed modulus. Valid starts can be positive and a zero-free tail has count zero.",
+        "correspondence": {
+          "conclusion": "For every natural B the fixed pair has a modulus with a count greater than B.",
+          "correspondence": "An infinite subset of ℕ is unbounded. The start is an existential witness to the periodic tail. Period blocks from any two valid starts are cyclic shifts with equal zero counts.",
+          "definitions": "The target uses the signed integer recurrence, least positive eventual period, and number of zero residues in a valid period block.",
+          "hypotheses": "Fix integers a,b satisfying none of the printed cases. Natural m>1 encodes the positive integer moduli greater than one.",
+          "reviewer": "site-review-LX6Vy9HhSptclj0EXMKCIWCjmPARlqnlVDKkJkYLY58",
+          "scope": "The original v2 clause (vi) is registered as a conjecture and the v1 record supplies the first verifiable attribution. Clauses (i)–(v) determine applicability. Conjecture 5.4 separately concerns infinitely many moduli for each prescribed count.",
+          "source_statement": "Benfield and Lippard, arXiv:2407.20048v2, §5, p. 15, Conjecture 5.3(vi), “infinite in all other cases,” read with the recurrence on p. 14 and the printed exceptions (i)–(v)."
+        },
+        "dependencies": "The fixed TrureTuring commit bf60f05f80caedc58ddd28a2145dc228d46ae2b1 contains BenfieldLippardPisanoInfiniteRangeRefutation.result : ¬ claim. Independent Lean compilation established equivalence between claim and the frozen proposition and checked wishpool_disproof against the frozen file.",
+        "domains": "Signed integer coefficients, natural indices, moduli and bounds, m>1, positive least eventual period.",
+        "evidence": {
+          "audit_sha256": "83bbc90ee6afb216726b86249db59438b7d36083108796eebb541ccf47bb7074",
+          "owner_pull_request": 1,
+          "proposal_sha256": "beaa6d2e264b151d331cd47339addab3754495c053f90accb0d461bb97b0e887"
+        },
+        "nonvacuity": "Finite recurrence states ensure a periodic tail for all allowed moduli. The pair (3,4) satisfies the premise.",
+        "preparer": "site-publication-ccccb1f5a0cccde70206cb357abc50dccccee254",
+        "reviewer": "site-review-LX6Vy9HhSptclj0EXMKCIWCjmPARlqnlVDKkJkYLY58",
+        "source_sha256": "4a0e87c00a1a018c83d6ac766f340b0e3c6dc1bfe612e69ed8eb08d89092f557",
+        "target_digest": "58a7140f8850e36b8f5bb62230d03c42d08e351e4aa75ef52bb7218f184485e3"
+      },
       "source": {
         "authors": [
           "Brennan Benfield",
@@ -35,7 +59,7 @@
         "revision": "ccccb1f5a0cccde70206cb357abc50dccccee254",
         "sha256": "4a0e87c00a1a018c83d6ac766f340b0e3c6dc1bfe612e69ed8eb08d89092f557"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "58a7140f8850e36b8f5bb62230d03c42d08e351e4aa75ef52bb7218f184485e3"
     }
   }
